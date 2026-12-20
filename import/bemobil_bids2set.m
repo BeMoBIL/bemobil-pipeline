@@ -1050,8 +1050,9 @@ function [outEEG] = resampleToTime(EEG, newSRate, newTimes, offset)
 oldTimes                = EEG.times;
 
 % save old nan beginning and end
-nanbegin = oldTimes(find(~any(isnan(EEG.data)),1,'first'));
-nanend = oldTimes(find(~any(isnan(EEG.data)),1,'last'));
+validSamples = ~any(isnan(EEG.data), 1);
+nanbegin = oldTimes(find(validSamples,1,'first'));
+nanend = oldTimes(find(validSamples,1,'last'));
 
 % Note that in fieldtrip time is in seconds
 newTimesFT                = newTimes/1000;
