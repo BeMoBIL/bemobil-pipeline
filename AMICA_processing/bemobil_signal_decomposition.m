@@ -81,12 +81,14 @@ if amica
 		AMICA_max_iter = 2000;
     end
 	
-    if isfield(EEG,'datfile') && ~isempty(EEG.datfile)
+    % EEGLAB can retain datfile after filtering the samples in memory.
+    has_in_memory_data = isnumeric(EEG.data) && ~isempty(EEG.data);
+    if ~has_in_memory_data && isfield(EEG,'datfile') && ~isempty(EEG.datfile)
         disp('Found datfile.');
         data = fullfile(EEG.filepath, EEG.datfile);
         
     else
-        disp('No datfile field found in EEG structure. Will write temp file in current directory.');
+        disp('Passing EEG.data to AMICA, which writes a temporary file in the current directory.');
         data = EEG.data(:,:);
         
     end
